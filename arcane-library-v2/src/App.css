@@ -1,0 +1,235 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: serif;
+  background: black;
+}
+
+.app {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  color: white;
+}
+
+.background-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: black;
+  filter: brightness(0.8) saturate(1.05);
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.dark-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle,
+      transparent 30%,
+      rgba(0,0,0,0.65)
+    );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ui-top {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 20;
+}
+
+.ui-top h1 {
+  margin: 0;
+  font-size: 72px;
+  font-weight: 500;
+  text-transform: uppercase;
+  opacity: 0.9;
+  letter-spacing: 8px;
+  text-shadow:
+    0 0 25px rgba(255,200,120,0.25);
+}
+
+.ui-top p {
+  margin-top: 8px;
+  opacity: 0.75;
+  font-size: 14px;
+}
+
+.hotspot {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  transform: translate(-50%, -50%);
+  z-index: 50;
+  cursor: pointer;
+  background: transparent;
+}
+
+.side-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 420px;
+  height: 100vh;
+  padding: 40px;
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(14,12,18,0.96),
+      rgba(8,7,10,0.98)
+    );
+
+  border-right:
+    1px solid rgba(255,215,120,0.1);
+
+  backdrop-filter: blur(12px);
+
+  z-index: 200;
+
+  overflow-y: auto;
+
+  box-shadow:
+    20px 0 60px rgba(0,0,0,0.45);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 34px;
+  color: #f5deb3;
+  letter-spacing: 2px;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: #f5deb3;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.panel-description {
+  line-height: 1.8;
+  opacity: 0.8;
+  margin-bottom: 30px;
+}
+
+.book-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.book-entry {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background:
+    rgba(255,255,255,0.03);
+
+  border:
+    1px solid rgba(255,215,120,0.08);
+
+  transition: 0.3s;
+}
+
+.book-entry:hover {
+  background:
+    rgba(255,215,120,0.06);
+
+  border:
+    1px solid rgba(255,215,120,0.18);
+}
+
+.magic-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background:
+    rgba(255,220,120,0.8);
+
+  box-shadow:
+    0 0 8px rgba(255,220,120,0.6);
+
+  animation:
+    floatParticle linear infinite;
+}
+
+.particle:nth-child(1) {
+  left: 10%;
+  animation-duration: 12s;
+}
+
+.particle:nth-child(2) {
+  left: 20%;
+  animation-duration: 18s;
+}
+
+.particle:nth-child(3) {
+  left: 35%;
+  animation-duration: 14s;
+}
+
+.particle:nth-child(4) {
+  left: 50%;
+  animation-duration: 20s;
+}
+
+.particle:nth-child(5) {
+  left: 65%;
+  animation-duration: 15s;
+}
+
+.particle:nth-child(6) {
+  left: 80%;
+  animation-duration: 22s;
+}
+
+.particle:nth-child(7) {
+  left: 90%;
+  animation-duration: 16s;
+}
+
+@keyframes floatParticle {
+  0% {
+    transform:
+      translateY(100vh)
+      scale(0.3);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  100% {
+    transform:
+      translateY(-20vh)
+      scale(1);
+    opacity: 0;
+  }
+}
