@@ -1,142 +1,42 @@
-import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
-import "./App.css";
-import libraryBg from "./assets/new-main-hall.jpg";
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import HallOfWorlds from './components/HallOfWorlds';
+import MythologyWing from './components/MythologyWing';
+import CollectionView from './components/CollectionView';
+import './index.css';
+
+const FADE = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1, transition: { duration: 0.6 } },
+  exit:    { opacity: 0, transition: { duration: 0.4 } },
+};
 
 export default function App() {
-  const [view, setView] = useState("hall");
+  const [screen, setScreen] = useState('hall');   // 'hall' | 'mythology' | 'collection'
+  const [selectedWorld, setSelectedWorld] = useState(null);
 
-  const [mousePosition, setMousePosition] = useState({
-    x: 0,
-    y: 0,
-  });
-
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 30;
-      const y = (e.clientY / window.innerHeight - 0.5) * 30;
-
-      setMousePosition({
-        x,
-        y,
-      });
-    };
-
-    window.addEventListener(
-      "mousemove",
-      handleMouseMove
-    );
-
-    return () =>
-      window.removeEventListener(
-        "mousemove",
-        handleMouseMove
-      );
-  }, []);
-
-  const categories = [
-    {
-      title: "Mythology",
-      top: "32%",
-      left: "18%",
-    },
-    {
-      title: "Philosophy",
-      top: "35%",
-      left: "38%",
-    },
-    {
-      title: "History",
-      top: "42%",
-      left: "55%",
-    },
-    {
-      title: "Science",
-      top: "32%",
-      left: "72%",
-    },
-    {
-      title: "Literature",
-      top: "68%",
-      left: "18%",
-    },
-  ];
-
-  if (view !== "hall") {
-    return (
-      <div className="app">
-        <div className="dark-overlay"></div>
-
-        <div
-          style={{
-            position: "absolute",
-            top: "50%",
-            left: "50%",
-            transform: "translate(-50%, -50%)",
-            textAlign: "center",
-            zIndex: 100,
-          }}
-        >
-          <h1>{view}</h1>
-
-          <p>This wing is under construction.</p>
-
-          <button
-            onClick={() => setView("hall")}
-            style={{
-              padding: "12px 24px",
-              marginTop: "20px",
-              cursor: "pointer",
-            }}
-          >
-            Return To Main Hall
-          </button>
-        </div>
-      </div>
-    );
-  }
+  function enterMythology() { setScreen('mythology'); }
+  function enterCollection(world) { setSelectedWorld(world); setScreen('collection'); }
+  function backToHall()      { setScreen('hall'); }
+  function backToMythology() { setScreen('mythology'); }
 
   return (
-    <div className="app">
-      <motion.img
-        src={libraryBg}
-        className="background-image"
-        alt="Arcane Library"
-        animate={{
-          x: mousePosition.x * -0.35,
-          y: mousePosition.y * -0.35,
-          scale: 1.02,
-        }}
-        transition={{
-          type: "tween",
-          duration: 1,
-        }}
-      />
-
-      <div className="dark-overlay"></div>
-
-      <div className="magic-particles">
-        {[...Array(15)].map((_, i) => (
-          <span
-            key={i}
-            className="particle"
-          />
-        ))}
-      </div>
-
-      {categories.map((category, index) => (
-        <div
-          key={index}
-          className="hotspot"
-          style={{
-            top: category.top,
-            left: category.left,
-          }}
-          onClick={() =>
-            setView(category.title)
-          }
-        />
-      ))}
-    </div>
+    <AnimatePresence mode="wait">
+      {screen === 'hall' && (
+        <motion.div key="hall" {...FADE} style={{ width:'100vw', height:'100vh' }}>
+          <HallOfWorlds onEnterMythology={enterMythology} />
+        </motion.div>
+      )}
+      {screen === 'mythology' && (
+        <motion.div key="myth" {...FADE} style={{ width:'100vw', height:'100vh' }}>
+          <MythologyWing onBack={backToHall} onOpenWorld={enterCollection} />
+        </motion.div>
+      )}
+      {screen === 'collection' && (
+        <motion.div key="coll" {...FADE} style={{ width:'100vw', height:'100vh' }}>
+          <CollectionView world={selectedWorld} onBack={backToMythology} />
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
