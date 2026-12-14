@@ -1,7 +1,9 @@
 :root{color-scheme:dark;--ink:#f3e6c8;--gold:#d9a650}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#07080b;color:var(--ink);font:16px/1.5 'EB Garamond',Georgia,serif;overflow:hidden;overscroll-behavior:none}
-canvas{display:block;touch-action:none;cursor:grab}
+canvas{display:block;touch-action:none;cursor:grab;
+  /* warm cinematic grade: deeper shadows, richer colour, candle-warm */
+  filter:contrast(1.28) saturate(1.22) brightness(.86) sepia(.16)}
 canvas:active{cursor:grabbing}
 #intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 55%,#1a1309e6,#07080b)}
 #intro h1{font:700 clamp(30px,6vw,54px)/1.05 Cinzel,serif;color:var(--gold);margin:0 0 6px;text-wrap:balance}
