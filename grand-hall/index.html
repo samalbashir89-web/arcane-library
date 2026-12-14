@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080b">
+<title>The Arcane Library · Grand Hall</title>
+<meta name="claude:search" content="A walkable 3D Grand Hall from The Arcane Library, a baroque library with a glass dome, banners and grand staircases. Drag to look around and walk with the keyboard or an on-screen joystick. Gaussian-splat world shown in the browser with a cinematic letterbox and film grain.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<div id="intro" role="dialog" aria-labelledby="t">
+  <div>
+    <h1 id="t">The Arcane Library</h1>
+    <p>The Grand Hall</p>
+    <div id="bar" aria-hidden="true"><i></i></div>
+    <div id="st" aria-live="polite">Opening the hall…</div>
+    <button id="go" disabled>Enter</button>
+    <small id="how"></small>
+  </div>
+</div>
+<div id="stick" aria-hidden="true"><i></i></div>
+<div id="fx" aria-hidden="true"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

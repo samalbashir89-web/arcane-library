@@ -1,0 +1,29 @@
+:root{color-scheme:dark;--ink:#f3e6c8;--gold:#d9a650}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#07080b;color:var(--ink);font:16px/1.5 'EB Garamond',Georgia,serif;overflow:hidden;overscroll-behavior:none}
+canvas{display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 55%,#1a1309e6,#07080b)}
+#intro h1{font:700 clamp(30px,6vw,54px)/1.05 Cinzel,serif;color:var(--gold);margin:0 0 6px;text-wrap:balance}
+#intro p{margin:0 0 22px;opacity:.85;font-size:19px}
+#bar{width:min(320px,70vw);height:3px;background:#ffffff1a;margin:0 auto 10px}
+#bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+#st{font-size:14px;opacity:.7;margin-bottom:18px;min-height:21px}
+#how{display:block;margin-top:16px;opacity:.6;font-size:14px}
+button{font:500 16px Cinzel,serif;color:var(--gold);background:#0b0d12cc;border:1px solid #d9a65080;padding:12px 28px;min-height:44px;cursor:pointer;border-radius:2px}
+button:disabled{opacity:.35;cursor:default}
+button:not(:disabled):hover,button:focus-visible{background:#1c1508;outline:1px solid var(--gold)}
+#intro.out{opacity:0;pointer-events:none;transition:opacity 1.2s}
+/* cinematic pass: vignette + letterbox + grain (cheap CSS, no extra GPU pass) */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:2;
+  background:radial-gradient(ellipse at center,transparent 55%,#000a 100%);
+  box-shadow:inset 0 5vh 0 #000, inset 0 -5vh 0 #000}
+#fx::after{content:"";position:absolute;inset:-50%;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain .5s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+/* touch joystick (phones/tablets only) */
+#stick{position:fixed;left:max(24px,env(safe-area-inset-left));bottom:calc(8vh + 20px);width:120px;height:120px;border-radius:50%;border:1px solid #d9a65066;background:#0b0d1266;z-index:3;display:none}
+#stick i{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#d9a65055;border:1px solid var(--gold)}
+@media (pointer:coarse){#stick{display:block}}
+@media (prefers-reduced-motion:reduce){#fx::after{animation:none}#intro.out{transition:none}}
